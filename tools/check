@@ -117,8 +117,10 @@ elif gate in {"core", "test"}:
     uv("run", "--locked", "python", "-m", "pytest", "--no-cov")
 elif gate == "neural":
     # CI installs the boosting extra and CPU-only PyTorch before this gate runs.
-    # This full coverage gate runs nightly, so include native Sionna PHY cases while
-    # keeping the unrelated evidence-integrity suite outside the 5G NR behavior gate.
+    # This full coverage gate selects every test: the default pytest addopts exclude
+    # native Sionna and evidence-integrity cases, and an explicit -m replaces them.
+    # An empty expression selects all tests, so the signed-attestation module that
+    # experiments/acceptance.py imports is covered like the rest of the product.
     uv(
         "run",
         "--no-sync",
@@ -127,7 +129,7 @@ elif gate == "neural":
         "-m",
         "pytest",
         "-m",
-        "not evidence_integrity",
+        "",
     )
 elif gate == "docs":
     # Sphinx site: warnings are errors so that every broken link or docstring fails the gate.

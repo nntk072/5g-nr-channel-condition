@@ -33,12 +33,11 @@ Concepts and output contracts for users of the framework.
 - [External Sionna source reference](architecture/sionna-reference.md)
 - [Grouped scalar-regression uncertainty evaluation](architecture/uncertainty-evaluation.md)
 
-## Research plan (repository only; excluded from the published site)
+## Research notes
 
-- [Final Unified Dataset Plan](research/UNIFIED_DATASET_PLAN.md): current
-  architecture, scientific boundaries, family/task eligibility, evidence
-  gates, related work, and the requirement crosswalk. Mutable implementation status remains
-  in the active requirement ledger.
+Research plans and dataset design notes are developer-only material kept outside
+the tracked tree. The active requirement ledger and execution queue are the
+authorities for implementation status.
 
 ## Reference
 
