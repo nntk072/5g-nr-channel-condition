@@ -1,8 +1,11 @@
 # Scene assets
 
-`generated/` contains controlled synthetic scenes used for development and
-simulation. Every generated scene should retain its geometry manifest and
-content hashes. These scenes are not measured city reconstructions.
+This directory tracks no scene files. Generated research scenes, their geometry
+manifests and content hashes are research material. They are kept outside the
+repository in the git-ignored `dev-docs/` folder and are not measured city
+reconstructions.
 
-The source reference checkout for Sionna remains outside this repository; see
+The digests that bind scene candidates to their source records are pinned in
+[`config/scenes/scene-family-registry.v1.json`](../config/scenes/scene-family-registry.v1.json).
+The Sionna source reference checkout remains outside this repository; see
 [`docs/architecture/sionna-reference.md`](../docs/architecture/sionna-reference.md).

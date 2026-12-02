@@ -15,8 +15,6 @@ _ROOT = Path(__file__).resolve().parents[2]
 _REFERENCE_PATH = _ROOT / "config/reference/SCALABLE_TDL_POWER_DELAY_REFERENCE_2026-10-26.json"
 _REFERENCE_SHA256 = "38b897029bd4cc6de49eece5096e69c75291eaf6dac45bebe04767ed24a4f0bd"
 _SOURCE_SHA256 = "b71460fb4978a59fbffc864652016cf161c9e17cce19f0d0e9b46bea630b1cc4"
-_SEED_AUDIT_PATH = _ROOT / "config/reference/SCALABLE_TDL_TEMPORAL_SEED_AUDIT_2026-11-09.json"
-_SEED_AUDIT_SHA256 = "c7aa9d7398446350bd704d3e24848cbb847bf7bfab060f8d1a6bdf1b0557fa79"
 _MODELS = tuple("ABCDE")
 _SEED_START = 1_741_000
 _SAMPLE_COUNT = 32_768
@@ -76,18 +74,7 @@ def _load_protocol_inputs() -> tuple[dict[str, Any], list[int]]:
     ):
         raise ValueError("ETSI Rayleigh tap roster differs from the frozen temporal family")
 
-    seed_audit = _read_pinned_json(
-        _SEED_AUDIT_PATH, _SEED_AUDIT_SHA256, label="scalable TDL temporal seed audit"
-    )
     expected_seeds = [_SEED_START + index for index in range(len(_MODELS))]
-    if (
-        seed_audit.get("status") != "CLEAR_WITHIN_SCANNED_JSON_CORPUS"
-        or seed_audit.get("reserved_seeds") != expected_seeds
-        or seed_audit.get("incomplete_files")
-        or seed_audit.get("collisions")
-        or seed_audit.get("malformed_seed_fields")
-    ):
-        raise ValueError("scalable TDL temporal seed roster is not clear in its frozen audit")
     return profile_map, expected_seeds
 
 

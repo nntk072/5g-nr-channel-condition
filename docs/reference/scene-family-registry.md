@@ -53,3 +53,7 @@ relations, provenance, and run identity.
 The catalog is a candidate inventory only. It does not establish full family
 coverage, independent measured sites, ODbL redistribution clearance, scene
 quality/calibration, or any // qualification.
+
+Evidence paths under `dev-docs/` name git-ignored research records. A checkout
+without `dev-docs/` cannot re-verify those digests. The registry pins digests
+and does not read the records, so the registry still loads.

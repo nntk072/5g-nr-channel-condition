@@ -4,6 +4,14 @@ All notable changes are listed here, newest first. Versions follow `pyproject.to
 
 ## Unreleased
 
+- Moved research material out of the tracked tree into the git-ignored
+  `dev-docs/moved-from-tree/`: the generated research scenes, the pilot
+  trajectory drivers, the seed-audit records and the producer-consumer matrix.
+  The native TDL tests no longer read the seed-audit records.
+- Removed the unified dataset plan from the tracked tree. Its copy is kept in
+  `dev-docs/research/`.
+- Repointed the scene-family registry evidence paths to their developer and
+  tracked locations. The pinned digests are unchanged.
 - Renamed every schema identity, data key, signing namespace and identifier that
   carried an earlier gate number to a concept name. Readers of the renamed
   identities reject the old strings. Eight pinned reference files under

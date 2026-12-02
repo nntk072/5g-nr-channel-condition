@@ -21,8 +21,6 @@ _ROOT = Path(__file__).resolve().parents[2]
 _REFERENCE_PATH = _ROOT / "config/reference/FIXED_TDL_TAP_PROFILE_REFERENCE_2026-10-26.json"
 _REFERENCE_SHA256 = "fe22560a71f4e5683ea6780f73e84466155b26f5f97cc4b63e3250c102fafda3"
 _SOURCE_SHA256 = "b3c6a73c7a40219e7270c08c7a57c84cb46f6757b303a64ec768ba04a6079e81"
-_SEED_AUDIT_PATH = _ROOT / "config/reference/FIXED_TDL_DOPPLER_SPECTRUM_SEED_AUDIT_2026-11-09.json"
-_SEED_AUDIT_SHA256 = "de4c3892401533e68a916e426546104c639bbefa21c55fd9c026a6b3a1a6c07e"
 _MODELS = ("A10", "A30", "B100", "C60", "C300", "D10", "D30")
 _SEED_START = 1_760_000
 _DRAW_COUNT = 256
@@ -44,7 +42,7 @@ def _load_json(path: Path, digest: str) -> dict[str, Any]:
     return value
 
 
-def test_fixed_jakes_spectrum_protocol_binds_annex_b_and_audited_seeds() -> None:
+def test_fixed_jakes_spectrum_protocol_binds_annex_b_counts() -> None:
     reference = _load_json(_REFERENCE_PATH, _REFERENCE_SHA256)
     assert reference["schema"] == "loslab.g4_fixed_tdl_tap_profile_reference.v1"
     assert reference["source_id"] == "ts-138101-4-v19.2.2"
@@ -52,12 +50,6 @@ def test_fixed_jakes_spectrum_protocol_binds_annex_b_and_audited_seeds() -> None
     counts = {model: len(fixed_tdl_rayleigh_tap_indices(model)) for model in _MODELS}
     assert counts == {"A10": 16, "A30": 12, "B100": 12, "C60": 12, "C300": 12, "D10": 9, "D30": 9}
 
-    audit = _load_json(_SEED_AUDIT_PATH, _SEED_AUDIT_SHA256)
-    assert audit["status"] == "CLEAR_WITHIN_SCANNED_JSON_CORPUS"
-    assert audit["reserved_seeds"] == [_SEED_START + index for index in range(len(_MODELS))]
-    assert audit["collisions"] == []
-    assert audit["malformed_seed_fields"] == []
-    assert audit["incomplete_files"] == []
     assert _CLAIM_COUNT == 49
     assert NormalDist().inv_cdf(1.0 - _FAMILYWISE_ALPHA / (2.0 * _CLAIM_COUNT)) > 0.0
 
