@@ -88,7 +88,7 @@ addopts = [
   "--cov-report=term-missing",
 ]
 markers = [
-  "evidence_integrity: cryptographic evidence-package integrity tests outside the 5G NR behavior gate",
+  "evidence_integrity: cryptographic evidence-package integrity tests; excluded from the default fast run and selected by the full neural gate",
   "integration: tests for optional integrations and external libraries",
   "native_sionna: requires Sionna 2.2 PHY; RT cases additionally require the sionna-rt extra",
 ]
@@ -99,7 +99,6 @@ markers = [
 source = ["artifacts", "configuration", "datasets", "propagation", "receivers", "models", "learning", "evaluation", "experiments", "integrations", "compute", "scripts"]
 branch = true
 omit = [
-  "evaluation/acceptance/signed_attestation.py",
   "integrations/sionna/rt_trajectory.py",
   "integrations/sionna/rt_network.py",
   "integrations/sionna/adapter/raytrace.py",
