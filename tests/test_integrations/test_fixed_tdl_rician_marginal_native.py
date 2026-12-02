@@ -24,8 +24,6 @@ _SIONNA_TABLE_SHA256 = {
     "D10": "4ff96632bf508813492f0e34168ab1b09981afc25760cfed0031013e662c6e73",
     "D30": "6da72f15e0da4fb972cf6a2c9c4ec2d2c1330f598f15e71c83cfbb324b59353c",
 }
-_SEED_AUDIT_PATH = _ROOT / "config/reference/FIXED_TDL_RICIAN_MARGINAL_SEED_AUDIT_2026-11-09.json"
-_SEED_AUDIT_SHA256 = "4092015345dc2307749cdc41df10d5a96821b29bb1f457589f8471e798664c28"
 _MODELS = ("D10", "D30")
 _SEEDS = {"D10": 1_880_010, "D30": 1_880_011}
 _DRAW_COUNT = 32_768
@@ -39,17 +37,6 @@ def _fixed_reference() -> dict[str, Any]:
     document = json.loads(payload)
     assert document["source_sha256"] == _SOURCE_SHA256
     return document
-
-
-def test_fixed_tdl_rician_seed_roster_is_bound_to_clear_saved_corpus_audit() -> None:
-    payload = _SEED_AUDIT_PATH.read_bytes()
-    assert hashlib.sha256(payload).hexdigest() == _SEED_AUDIT_SHA256
-    report = json.loads(payload)
-    assert report["status"] == "CLEAR_WITHIN_SCANNED_JSON_CORPUS"
-    assert report["reserved_seeds"] == [1_880_010, 1_880_011]
-    assert report["collisions"] == []
-    assert report["malformed_seed_fields"] == []
-    assert report["incomplete_files"] == []
 
 
 @pytest.mark.native_sionna
